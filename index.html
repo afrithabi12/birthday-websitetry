@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Dear❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(120deg, #000428, #004e92);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* SECTION */
+.section {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 800px;
+    padding: 20px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+}
+
+/* TITLE */
+h1 {
+    font-size: 8vw;
+    margin-top: 30px;
+    text-shadow: 0 0 15px pink;
+}
+
+/* IMAGE */
+img {
+    width: 45%;
+    max-width: 250px;
+    border-radius: 15px;
+    margin: 5px;
+}
+
+/* VIDEO */
+video {
+    width: 90%;
+    max-width: 300px;
+    border-radius: 15px;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* TIMELINE */
+.timeline {
+    text-align: left;
+}
+
+.event {
+    background: rgba(255,255,255,0.1);
+    margin: 10px 0;
+    padding: 15px;
+    border-left: 4px solid #ff4da6;
+    border-radius: 10px;
+}
+
+/* HEARTS & STARS */
+.heart, .star {
+    position: fixed;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* SURPRISE */
+#surprise {
+    display: none;
+}
+
+/* STORY */
+.story img {
+    width: 80%;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <!-- 🎵 CHANGE MUSIC -->
+    <source src="C:\Users\User\Desktop\Birthday Website Example try\sample music.mp3" type="audio/mp3">
+</audio>
+
+<button onclick="document.getElementById('bgMusic').play()">🎵 Play Music</button>
+
+<h1>🎉 Happy Birthday ❤️</h1>
+
+<!-- ⏳ COUNTDOWN -->
+<div class="section">
+    <h2>⏳ Countdown to Her Birthday</h2>
+    <div id="countdown"></div>
+</div>
+
+<!-- 📸 PHOTOS -->
+<div class="section">
+    <h2>📸 Memories</h2>
+
+    <!-- CHANGE IMAGES -->
+    <img src="C:\Users\User\Desktop\Birthday Website Example try\sample 1.jpg">
+    <img src="C:\Users\User\Desktop\Birthday Website Example try\sample 2.jpg">
+</div>
+
+<!-- 🎥 VIDEO -->
+<div class="section">
+    <h2>🎥 Video</h2>
+
+    <!-- CHANGE VIDEO -->
+    <video controls>
+        <source src="C:\Users\User\Desktop\Birthday Website Example try\sample video 1.mp4">
+    </video>
+</div>
+
+<!-- 💌 POEM -->
+<div class="section">
+    <h2>💌 Poem</h2>
+
+    <p style="font-style: italic;">
+        You are my world ❤️<br>
+        My forever love 💍✨
+    </p>
+</div>
+
+<!-- 💍 TIMELINE -->
+<div class="section">
+    <h2>💍 Love Timeline</h2>
+
+    <div class="timeline">
+        <div class="event">
+            <h3>First Meet</h3>
+            <p>2023.02.05</p>
+        </div>
+
+        <div class="event">
+            <h3>First Chat</h3>
+            <p>2023.03.06</p>
+        </div>
+
+        <div class="event">
+            <h3>Special Memory</h3>
+            <p>LOVE PROPOSAL</p>
+        </div>
+    </div>
+</div>
+
+<!-- 📱 STORY -->
+<div class="section">
+    <h2>📱 Our Story</h2>
+
+    <div class="story">
+        <img src="C:\Users\User\Desktop\Birthday Website Example try\sample 3.png">
+        <p>First smile ❤️</p>
+    </div>
+
+    <div class="story">
+        <img src="C:\Users\User\Desktop\Birthday Website Example try\sample 3.png">
+        <p>Best moment 💍</p>
+    </div>
+</div>
+
+<!-- 💌 LETTERS -->
+<div class="section">
+    <h2>💌 Open When Letters</h2>
+
+    <button onclick="openLetter('l1')">Open when you miss me</button>
+    <button onclick="openLetter('l2')">Open on your birthday</button>
+
+    <div id="l1" style="display:none;">💖 I am always with you ❤️</div>
+    <div id="l2" style="display:none;">🎂 Happy Birthday my love 💍</div>
+</div>
+
+<!-- 🔐 SECRET -->
+<div class="section">
+    <h2>🔐 Secret Surprise</h2>
+    <a href="secret try.html"><button>Open Secret 💖</button></a>
+</div>
+
+<!-- 🎁 SURPRISE -->
+<div class="section">
+    <button onclick="show()">Open Surprise 🎁</button>
+    <div id="surprise">💖 Happy Birthday My Love 💖</div>
+</div>
+
+<script>
+
+/* 🎂 HER BIRTHDAY UPDATED */
+let eventDate = new Date("September 15, 2026 00:00:00").getTime();
+
+/* COUNTDOWN */
+setInterval(() => {
+    let now = new Date().getTime();
+    let diff = eventDate - now;
+
+    let days = Math.floor(diff / (1000*60*60*24));
+
+    document.getElementById("countdown").innerHTML =
+    days + " days left ⏳";
+}, 1000);
+
+/* SURPRISE */
+function show(){
+    document.getElementById("surprise").style.display = "block";
+}
+
+/* LETTERS */
+function openLetter(id){
+    document.getElementById(id).style.display = "block";
+}
+
+/* HEARTS */
+function heart(){
+    let h = document.createElement("div");
+    h.innerHTML = "💖";
+    h.className = "heart";
+    h.style.left = Math.random()*100+"vw";
+    h.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+}
+
+/* STARS */
+function star(){
+    let s = document.createElement("div");
+    s.innerHTML = "✨";
+    s.className = "star";
+    s.style.left = Math.random()*100+"vw";
+    s.style.animationDuration = (Math.random()*4+2)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),6000);
+}
+
+setInterval(heart,300);
+setInterval(star,500);
+
+</script>
+
+</body>
+</html>
